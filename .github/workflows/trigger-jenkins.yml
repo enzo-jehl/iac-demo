@@ -8,6 +8,14 @@ jobs:
   trigger-jenkins:
     runs-on: ubuntu-latest
     steps:
+      - name: Choose random AMI
+        id: ami
+        run: |
+          AMIS=("ami-11111111" "ami-22222222" "ami-33333333")
+          RANDOM_AMI=${AMIS[$RANDOM % ${#AMIS[@]}]}
+          echo "ami_id=$RANDOM_AMI" >> $GITHUB_ENV
+
       - name: Trigger Jenkins build
         run: |
-          curl -X POST http://ip10-0-14-6-d33s7e9ntdlhbpdsdbg0-8080.direct.lab-boris.fr/job/iac-pipeline/build --user "enzo:11a427f4b5239c45edbe5dcd0a322c06a7" 
+          curl -X POST "http://ip10-0-14-6-d33s7e9ntdlhbpdsdbg0-8080.direct.lab-boris.fr/job/iac-pipeline/buildWithParameters?AMI_ID=$ami_id" \
+            --user "enzo:11a427f4b5239c45edbe5dcd0a322c06a7"
