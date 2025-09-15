@@ -1,0 +1,13 @@
+name: Trigger Jenkins
+
+on:
+  push:
+    branches: main
+
+jobs:
+  trigger-jenkins:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Jenkins build
+        run: |
+          curl -X POST http://ip10-0-14-6-d33s7e9ntdlhbpdsdbg0-8080.direct.lab-boris.fr/job/iac-pipeline/build --user "enzo:11a427f4b5239c45edbe5dcd0a322c06a7" 
